@@ -567,7 +567,11 @@ function createReport(config) {
     }, delay);
   }
   function track(action, label) {
-    try { if (window._hmt) window._hmt.push(["_trackEvent", "测试", action, label || ""]); } catch (e) {}
+    try {
+      if (!window._hmt) return;
+      window._hmt.push(["_trackEvent", "测试", action, label || ""]);
+      window._hmt.push(["_trackPageview", "/dagong2026/" + action + (label ? "/" + label : "")]);
+    } catch (e) {}
   }
 
   function button(label, className, action) {
