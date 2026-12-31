@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://hm.baidu.com https://hmcdn.baidu.com; img-src data: blob: https://hm.baidu.com https://hmcdn.baidu.com; connect-src https://hm.baidu.com https://hmcdn.baidu.com; base-uri 'none'; form-action 'none'">
   <title>2026打工年度称号</title>
   <style>:root {
   color-scheme: dark;
@@ -382,6 +382,15 @@ progress::-moz-progress-bar { background: var(--accent); }
 .poster-layer-close { background: #fff; color: #141414; border: 0; border-radius: 999px; padding: 10px 28px; font-weight: 800; font-size: 15px; }
 .poster-img { -webkit-touch-callout: default; }
 </style>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?5a0651749b4e65ce0f2bf7ee3827e45f";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
   <header class="site-header"><span class="edition-mark" aria-hidden="true"></span><span id="brand">2026打工年度称号</span></header>
@@ -557,6 +566,10 @@ function createReport(config) {
       requestAnimationFrame(step);
     }, delay);
   }
+  function track(action, label) {
+    try { if (window._hmt) window._hmt.push(["_trackEvent", "测试", action, label || ""]); } catch (e) {}
+  }
+
   function button(label, className, action) {
     const control = node("button", className, label);
     control.type = "button";
@@ -636,7 +649,7 @@ function createReport(config) {
     if (config.open) form.append(submit); else form.append(field, submit);
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (config.open) { unlocked = true; remember(); continueTest(); return; }
+      if (config.open) { track("开始测试"); unlocked = true; remember(); continueTest(); return; }
       const typed = new TextEncoder().encode("xhs:" + input.value.trim().toUpperCase());
       const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", typed)), b => b.toString(16).padStart(2, "0")).join("");
       if (digest !== config.accessHash) {
@@ -819,6 +832,7 @@ function createReport(config) {
 
   function resultScreen(preview, showFocus = true) {
     const { scores: rawScores, result, nextResult } = report.evaluate(preview ? undefined : answers);
+    if (!preview && !resultScreen.tracked) { resultScreen.tracked = true; track("完成测试", result.title); }
     const scores = Object.fromEntries(Object.entries(rawScores).map(([k, v]) => [k, Math.max(8, Math.min(98, Math.round(Math.sqrt(Math.max(0, v) / 100) * 100)))]));
     const view = node("section", "screen");
     const intro = node("div", "report-intro");
@@ -1154,6 +1168,7 @@ function createReport(config) {
 
   async function makePoster(result, scores, control, target, preview) {
     control.disabled = true;
+    track("生成海报", result.title);
     try {
       const canvas = drawPoster(result, scores, preview);
       const dataURL = canvas.toDataURL("image/png");
@@ -1179,6 +1194,7 @@ function createReport(config) {
       const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
       const save = button("保存海报到手机", "primary", async event => {
         if (event) { event.preventDefault(); event.stopPropagation(); }
+        track("保存海报", result.title);
         if (blob && window.File && navigator.canShare) {
           try {
             const file = new File([blob], name, { type: "image/png" });
