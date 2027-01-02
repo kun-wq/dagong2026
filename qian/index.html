@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>你的新年上上签 · 2027 丁未羊年</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .x-app{--red:#8E2A35;--ver:#C8322B;--cream:#FBEFD9;--gold:#FAE6B4;--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;position:fixed;inset:0;overflow:hidden;background-color:#9E3A45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),linear-gradient(180deg,#B7525C,#8F2E3B);color:var(--cream);font-family:var(--serif);text-align:center;-webkit-tap-highlight-color:transparent}
+      .x-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:max(28px,env(safe-area-inset-top)) 20px 20px;transition:opacity .45s ease,transform .45s ease}
+      .x-screen.x-off{opacity:0;transform:translateY(16px);pointer-events:none;visibility:hidden;transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+      #start{display:block;padding:0;overflow:hidden}
+      .x-year{position:absolute;top:7%;left:0;right:0;margin:0;font:500 12px/1.4 var(--serif);letter-spacing:.35em;text-indent:.35em;color:rgba(244,231,215,.9);animation:x-fade .6s .1s both}
+      .x-head{position:absolute;top:13%;left:0;right:0}
+      .x-title{margin:0;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:900;line-height:1.02;letter-spacing:.04em;color:#F4E7D7;filter:url(#x-ink)}
+      .x-title>span{display:block;font-size:min(40px,5svh)}
+      .x-title>span+span{font-size:min(92px,24vw,11svh)}
+      .x-title i{display:inline-block;font-style:normal;animation:x-rise .6s calc(var(--i)*70ms) cubic-bezier(.2,.7,.3,1) both}
+      .x-en{margin:14px 0 0;display:flex;align-items:center;justify-content:center;gap:12px;font:italic 14px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.25em;color:#ECD8B6;animation:x-fade .6s .7s both}
+      .x-en span{margin-right:-.25em}
+      .x-en::before,.x-en::after{content:"";width:28px;height:1px;background:currentColor;opacity:.8}
+      .x-tubewrap{position:absolute;left:50%;bottom:0;width:min(80vw,340px,42svh);transform:translateX(-50%);animation:x-up .9s 1s cubic-bezier(.2,.7,.3,1) both}
+      .x-tube{position:relative;display:block;width:100%;aspect-ratio:424/495;cursor:pointer;animation:x-sway 5s 2s ease-in-out infinite;transform-origin:50% 100%;border:0;background:none;padding:0}
+      .x-tube img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;filter:drop-shadow(0 -4px 24px rgba(60,10,18,.3))}
+      .x-tube.x-shaking{animation:x-shake 1s linear}
+      .x-tag{position:absolute;left:52.5%;bottom:30px;transform:translateX(-50%);writing-mode:vertical-rl;background:#F4E7D7;color:#A8221C;border:1.5px solid #A8221C;outline:2px solid #F4E7D7;border-radius:8px;padding:6px 4px;font:900 12px/1 var(--serif);letter-spacing:.12em;box-shadow:0 2px 6px rgba(60,10,18,.3)}
+      .x-sheep{display:block;overflow:visible}
+      .x-leap{--th:90px;--lx:min(130px,calc(50vw - 60px));position:absolute;left:50%;top:49%;width:100px;height:58px;margin:-29px 0 0 -50px;pointer-events:none;z-index:2;opacity:0;animation:x-leapx 3.2s 1.8s linear infinite}
+      .x-leap .x-hopy{animation:x-leapy 3.2s 1.8s infinite}
+      .x-leap .x-tap{pointer-events:auto}
+      .x-leap .x-sheep{width:100px;height:58px;color:#F4E7D7;transform:scaleX(-1);transform-origin:50% 100%;animation:x-squash 3.2s 1.8s ease-out infinite;filter:drop-shadow(0 6px 6px rgba(60,10,18,.3))}
+      .x-cta-wrap{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;align-items:center;animation:x-fade .6s 1.7s both}
+      .x-cta{appearance:none;border:0;width:200px;height:52px;border-radius:999px;background:#F4E7D7;color:#8E1B1B;font:700 16px/1 var(--serif);letter-spacing:.2em;text-indent:.2em;cursor:pointer;box-shadow:0 10px 28px rgba(60,10,18,.35),0 2px 6px rgba(60,10,18,.2);transition:transform .15s ease}
+      .x-cta:active{transform:scale(.97)}
+      .x-cta:disabled{opacity:.75}
+      .x-cue,.x-foot{color:rgba(244,231,215,.9);text-shadow:0 1px 3px rgba(60,10,18,.75)}
+      .x-cue{font-size:13px;line-height:1.4;margin:14px 0 0}
+      .x-wishlink{appearance:none;box-sizing:border-box;width:200px;height:44px;margin-top:12px;border:1px solid #F4E7D7;border-radius:999px;background:transparent;color:#F4E7D7;font:600 15px/1 var(--serif);letter-spacing:.2em;text-indent:.2em;cursor:pointer;transition:background .15s ease,transform .15s ease}
+      .x-wishlink:hover{background:rgba(244,231,215,.1)}
+      .x-wishlink:active{transform:scale(.97)}
+      .x-sheet__sub{font:12px/1.5 var(--serif);color:#7E3E44;margin:-8px 0 14px}
+      .x-app:has(#start:not(.x-off)) .x-drift svg{display:none}
+      .x-sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(50,8,15,.5)}
+      .x-sheet[hidden]{display:none}
+      .x-sheet__card{position:relative;width:min(88vw,340px);box-sizing:border-box;background:#F4E7D7;color:#8E1B1B;border-radius:20px;padding:26px 20px 20px;box-shadow:0 24px 48px rgba(50,8,15,.4);animation:x-pop .3s ease-out both}
+      .x-sheet h2{font:700 17px/1.45 var(--serif);margin:0 26px 14px;color:#8E1B1B}
+      .x-sheet input{width:100%;box-sizing:border-box;min-height:48px;border:1.5px solid rgba(142,27,27,.4);border-radius:12px;background:#FBF4EA;padding:0 14px;font:16px var(--serif);color:#5A1418;outline:none}
+      .x-sheet input:focus{border-color:#8E1B1B}
+      .x-sheet input::placeholder{color:#8E5A55}
+      .x-sheet .x-btn{width:100%;margin-top:14px;background:#8E1B1B;color:#F4E7D7;box-shadow:none;font-size:16px}
+      .x-close{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:#8E1B1B;font-size:22px;cursor:pointer}
+      .x-wn{font-size:12px;color:#7E3E44;margin:6px 2px 0;text-align:right}
+      .x-wish{font:600 13px/1.5 var(--serif);color:var(--ver);margin:10px 8px 0;letter-spacing:.04em}
+      .x-wstamp{position:absolute;right:26px;bottom:18px;z-index:4;display:none;border:1.5px solid var(--ver);color:var(--ver);font:900 12px/1 var(--serif);padding:4px 5px;border-radius:4px;transform:rotate(8deg);background:rgba(200,50,43,.06)}
+      .x-wished .x-wstamp{display:block}
+      @keyframes x-rise{from{opacity:0;transform:translateY(.4em)}}
+      @keyframes x-fade{from{opacity:0}}
+      @keyframes x-up{from{opacity:0;transform:translate(-50%,60%)}to{transform:translateX(-50%)}}
+      .x-tap{display:inline-block;cursor:pointer;transform-origin:50% 100%}
+      .x-tapall,.x-bleat{position:relative}
+      .x-baa{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:var(--cream);color:var(--red);font:700 13px/1 var(--serif);font-style:normal;letter-spacing:.05em;padding:5px 9px;border-radius:999px;white-space:nowrap;pointer-events:none;z-index:5;animation:x-baa 1.2s ease-out forwards}
+      @keyframes x-baa{0%{opacity:0;transform:translate(-50%,6px)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+      .x-en .x-mini{display:inline-flex;align-items:center;gap:4px;flex:none;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer}
+      .x-en .x-mini svg{display:block;width:21px;height:12px;color:#F4EDE2}
+      .x-en .x-mini span:nth-child(2){margin-top:-6px}
+      .x-parade{position:fixed;inset:0;z-index:12;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden}
+      .x-parade[hidden]{display:none}
+      .x-banner{background:var(--cream);color:var(--red);font:900 20px/1 var(--serif);letter-spacing:.15em;padding:14px 26px;border-radius:999px;box-shadow:0 4px 0 #D9B98F,0 12px 24px rgba(60,10,18,.35);animation:x-pop .45s cubic-bezier(.3,1.6,.6,1) both}
+      .x-run{display:flex;gap:16px;animation:x-run 1.6s linear both}
+      .x-run span{display:block;animation:x-trot .3s ease-in-out infinite alternate}
+      .x-run span:nth-child(2){animation-delay:-.1s}.x-run span:nth-child(3){animation-delay:-.2s}
+      .x-run svg{display:block;width:86px;height:50px;color:#F4EDE2;filter:drop-shadow(0 6px 6px rgba(60,10,18,.3))}
+      .x-set{display:flex;gap:16px;justify-content:center;margin:8px 0 0;font-size:12px;color:var(--gold)}
+      .x-set span{display:inline-flex;align-items:center;gap:5px;opacity:.7}
+      .x-set span::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gold);box-sizing:border-box}
+      .x-got-n{font-size:12px;margin:10px 0 0;color:var(--gold);letter-spacing:.06em}
+      .x-benming{display:block;width:max-content;margin:8px auto 0;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#F3D58A,#E7BE5C);color:#6E1F29;font:700 12px/1.4 var(--serif);letter-spacing:.12em;box-shadow:0 1px 3px rgba(110,31,41,.25)}
+      .x-benming[hidden]{display:none}
+      .x-set .x-got{opacity:1}.x-set .x-got::before{background:var(--gold)}
+      .x-done{font:900 16px/1.4 var(--serif);color:var(--cream);margin:8px 0 0}
+      .x-drift{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+      .x-drift::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='130'%3E%3Cg fill='none' stroke='%23FBEFD9' stroke-opacity='.08' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M20 60q0-14 14-14q4-12 18-8q10-10 22 0q14-2 14 12q10 2 8 12H20z'/%3E%3Cpath d='M44 52q6-6 11 0q3 5-2 7'/%3E%3Cpath d='M66 46q6-5 10 1'/%3E%3Cpath d='M110 115q0-10 10-10q3-9 13-6q8-7 16 0q10-1 10 9q7 1 6 7z'/%3E%3Cpath d='M128 109q4-4 8 0q2 4-2 5'/%3E%3C/g%3E%3C/svg%3E")}
+      .x-drift svg{position:absolute;right:-160px;color:#F4EDE2;opacity:.06;animation:x-drift linear infinite}
+      .x-coin{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#A33B45 0 3px,transparent 3.5px),#E7BE5C;box-shadow:inset 0 0 0 2px #C99A3A,inset 0 0 0 4px #F3D58A;animation:x-bob 3s ease-in-out infinite}
+      .x-btn{appearance:none;border:0;min-height:48px;padding:0 34px;border-radius:999px;background:var(--cream);color:var(--red);font:900 18px/1 var(--serif);letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 0 #D9B98F,0 10px 20px rgba(60,10,18,.3);transition:transform .15s ease}
+      .x-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D9B98F}
+      .x-btn:disabled{opacity:.7}
+      .x-hint{font-size:14px;margin:12px 0 0;color:var(--cream);opacity:.92}
+      .x-small{font-size:12px;margin:6px 0 0;color:var(--gold)}
+      .x-foot{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;margin:0;font-size:12px;line-height:1.4;color:rgba(244,231,215,.92);letter-spacing:.06em;animation:x-fade .6s 1.7s both}
+      .x-app{--wood:linear-gradient(90deg,rgba(90,55,25,.2),rgba(90,55,25,0) 20%,rgba(90,55,25,0) 80%,rgba(90,55,25,.24)),linear-gradient(90deg,#EBD3A3,#F3DFB6 50%,#E2C38E)}
+      .x-pu{position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:20;display:flex;align-items:center;height:44px;padding:0;border:0;background:none;color:#F4E7D7;font:600 13px/1 var(--serif);letter-spacing:.2em;cursor:pointer;transition:opacity .2s ease}
+      .x-pu span{display:block;padding:7px 11px 7px 14px;border:1px solid rgba(244,231,215,.85);border-radius:999px}
+      .x-pu:hover span{background:rgba(244,231,215,.1)}
+      .x-busy .x-pu{opacity:0;pointer-events:none}
+      .x-book{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;background:#F4EDE2;color:#8E1B1B;animation:x-slide .35s cubic-bezier(.2,.7,.3,1) both}
+      .x-book[hidden]{display:none}
+      .x-book__top{position:relative;flex:none;padding:max(14px,env(safe-area-inset-top)) 56px 10px}
+      .x-book h2{margin:0;font:900 18px/44px var(--serif);letter-spacing:.2em;text-indent:.2em}
+      .x-book .x-close{top:max(14px,env(safe-area-inset-top));right:8px}
+      .x-tabs{display:flex;flex:none;box-sizing:border-box;width:min(calc(100% - 40px),360px);margin:0 auto;padding:3px;border-radius:999px;background:rgba(142,27,27,.08)}
+      .x-tabs button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;color:#7E3E44;font:600 14px/1 var(--serif);letter-spacing:.08em;cursor:pointer}
+      .x-tabs [aria-selected=true]{background:#FBF6EE;color:#8E1B1B;box-shadow:0 1px 3px rgba(90,30,20,.18)}
+      .x-book__stat{flex:none;margin:12px 0 0;font-size:13px;color:#7E3E44;letter-spacing:.06em}
+      .x-book__body{flex:1;overflow-y:auto;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+      .x-book__body>div{max-width:440px;margin:0 auto}
+      .x-hist{list-style:none;margin:0;padding:0}
+      .x-hrow{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 4px;border:0;border-bottom:1px solid rgba(142,27,27,.12);background:none;color:inherit;font-family:var(--serif);text-align:left;cursor:pointer}
+      .x-ms{display:block;width:12px;height:38px;background:var(--wood);clip-path:polygon(50% 0,100% 5px,100% 100%,0 100%,0 5px)}
+      .x-hrow b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 15px/1.3 var(--serif)}
+      .x-hrow small{display:block;margin-top:3px;font-size:13px;color:#7E3E44}
+      .x-hrow time{font-size:12px;color:#7E3E44}
+      .x-ch{padding:2px 8px;border-radius:999px;font:700 12px/1.4 var(--serif);letter-spacing:.08em}
+      .x-ch--hi{background:linear-gradient(135deg,#B3261E,#8E1B1B);color:#FAE6B4;box-shadow:inset 0 0 0 1px rgba(250,230,180,.45)}
+      .x-ch--mid{background:rgba(142,27,27,.08);color:#7E3E44}
+      .x-ch--low{background:#5A3520;color:#F4EDE2}
+      .x-empty{padding:56px 0;color:#7E3E44;font-size:14px}
+      .x-empty svg{display:block;width:120px;height:70px;margin:0 auto 16px;color:#8E1B1B;opacity:.14}
+      .x-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px}
+      .x-cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:88px;padding:20px 2px 8px;border:0;background:var(--wood);clip-path:polygon(50% 0,100% 14px,100% 100%,0 100%,0 14px);color:#5A3520;font-family:var(--serif);text-shadow:0 1px 0 rgba(255,240,210,.6);opacity:.55;cursor:pointer}
+      .x-cell:focus-visible{outline:2px solid #8E1B1B;outline-offset:-4px}
+      .x-cell.x-got{opacity:1}
+      .x-cell.x-got::after{content:"";position:absolute;top:16px;right:6px;width:6px;height:6px;border-radius:50%;background:#C8322B}
+      .x-cell b{font:700 15px/1.1 var(--serif);white-space:nowrap}
+      .x-cell span,.x-cell small{font-size:12px;line-height:1.2}
+      .x-cell small{margin-top:auto;font-weight:700}
+      .x-view #count,.x-view #triple,.x-view .x-wish,.x-view .x-wstamp{display:none!important}
+      @keyframes x-slide{from{transform:translateY(100%)}}
+      .x-flake{position:absolute;top:-20px;width:7px;height:9px;background:linear-gradient(135deg,#FFE9A8,#C99A3A);border-radius:1px;opacity:.75;animation:x-fall linear infinite;pointer-events:none}
+      .x-dim{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+      .x-dim.x-on{opacity:1;visibility:visible;transition:opacity .25s ease}
+      .x-stick{position:fixed;left:50%;top:50%;z-index:10;width:64px;height:min(62vh,520px);transform:translate(-50%,-50%);display:none;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+      .x-stick.x-glow{animation:x-glow 1.1s ease-in-out both}
+      .x-stk,.x-stick__in{position:absolute;inset:0;clip-path:polygon(50% 0,100% 44px,100% 100%,0 100%,0 44px)}
+      .x-stk,.x-stick__in{background-color:#EBD3A3;background-image:linear-gradient(180deg,rgba(255,248,230,.4),rgba(255,248,230,0) 10%,rgba(90,55,25,0) 90%,rgba(90,55,25,.2)),linear-gradient(90deg,rgba(90,55,25,.3),rgba(90,55,25,0) 16%,rgba(255,250,235,.3) 44%,rgba(255,250,235,0) 60%,rgba(90,55,25,0) 84%,rgba(90,55,25,.32)),repeating-linear-gradient(90deg,rgba(110,70,35,.07) 0 1px,transparent 1px 5px,rgba(110,70,35,.04) 5px 6px,transparent 6px 11px),linear-gradient(90deg,#EBD3A3,#F3DFB6 50%,#E2C38E)}
+      .x-stick__in{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:54px 0 24px;color:#5A3520;font-family:var(--serif);text-shadow:0 1px 0 rgba(255,240,210,.6),0 -1px 0 rgba(60,30,10,.25)}
+      .x-stick__in span{writing-mode:vertical-rl}
+      .x-stick i{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;box-sizing:border-box;border:1.5px solid #5A3520;border-radius:50%;box-shadow:0 1px 0 rgba(255,240,210,.6),inset 0 1px 0 rgba(60,30,10,.25)}
+      .x-stick i svg{width:22px;height:13px;color:#5A3520;filter:drop-shadow(0 1px 0 rgba(255,240,210,.6))}
+      #stickGrade{font:700 30px/1 var(--serif);letter-spacing:.2em;margin:24px 0 0;text-indent:.2em}
+      .x-stick b{flex:none;width:20px;height:1px;background:#5A3520;opacity:.7;margin:18px 0;box-shadow:0 1px 0 rgba(255,240,210,.6)}
+      #stickNum{font:500 16px/1 var(--serif);letter-spacing:.12em}
+      .x-stick__era{font:500 13px/1 var(--serif);letter-spacing:.12em;margin-top:auto}
+      .x-stick.x-top::before{content:"";position:absolute;inset:-30px -40px;z-index:-1;background:radial-gradient(closest-side,rgba(255,214,130,.6),rgba(255,214,130,0));animation:x-halo 2.4s ease-in-out infinite}
+      @keyframes x-halo{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+      @keyframes x-glow{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(255,214,130,.3))}50%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,214,130,.85))}}
+      @media (prefers-reduced-motion:reduce){.x-app .x-stick.x-top::before{animation:none!important;opacity:.85}}
+      #slip{z-index:9;padding-top:max(64px,env(safe-area-inset-top))}
+      .x-story{font:600 13px/1.4 var(--serif);color:var(--ver);letter-spacing:.12em;margin:10px 0 0}
+      .x-note{font-size:12px;line-height:1.4;margin:4px 0 0;color:rgba(244,231,215,.9);text-shadow:0 1px 3px rgba(60,10,18,.75)}
+      .x-wrap{position:relative;width:min(86vw,360px);flex:none}
+      .x-card{position:relative;color:var(--red);background:#F8EBD3;background-image:radial-gradient(circle at 20% 15%,rgba(255,255,255,.55),transparent 45%),radial-gradient(circle at 85% 90%,rgba(196,150,100,.18),transparent 50%),repeating-linear-gradient(8deg,rgba(150,110,60,.05) 0 1px,transparent 1px 5px);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);padding:22px 22px 16px;box-shadow:0 20px 40px rgba(50,8,15,.4);overflow:hidden}
+      .x-card::before{content:"";position:absolute;inset:9px;border:3px double var(--red);pointer-events:none}
+      .x-badge{display:inline-block;position:relative;background:var(--ver);color:var(--cream);font:900 18px/1 var(--serif);letter-spacing:.15em;padding:10px 22px;margin-top:6px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+      .x-row{display:flex;justify-content:center;align-items:flex-start;gap:16px;margin:18px 0 8px}
+      .x-side{writing-mode:vertical-rl;border:1px solid var(--red);padding:10px 5px;font:600 14px/1.4 var(--serif);letter-spacing:.2em;border-radius:4px}
+      .x-side b{display:inline-block;background:var(--red);color:var(--cream);padding:4px 2px;border-radius:3px;margin-bottom:6px}
+      .x-main{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px;font:900 30px/1.2 var(--serif);color:var(--ver)}
+      .x-main span{writing-mode:vertical-rl;letter-spacing:.08em}
+      .x-cwrap{display:block;width:max-content;margin:0 auto}
+      .x-cgoat{width:74px;height:43px;display:block;margin:4px auto 8px;color:#8E1B1B;transform-origin:50% 100%;animation:x-hop 1.4s ease-in-out infinite}
+      .x-g3 .x-cgoat{animation:x-joy .9s 1s cubic-bezier(.3,.7,.4,1) both,x-hop 1.4s 1.9s ease-in-out infinite}
+      .x-box{border:1.5px solid var(--red);border-radius:14px;padding:12px 12px 10px;margin:0 4px}
+      .x-quote{font:500 15px/1.6 var(--serif);margin:0;color:#6E1F29;white-space:nowrap;text-align:center;overflow:hidden}
+      .x-src{font-size:12px;margin:2px 0 8px;color:#8E4A50}
+      .x-grade{font:900 18px/1.3 var(--serif);margin:0;border-top:1px dashed rgba(142,42,53,.45);padding-top:8px;letter-spacing:.08em}
+      .x-cfoot{font-size:12px;margin:12px 0 0;color:#8E4A50}
+      .x-bow{position:absolute;top:-14px;right:-10px;width:62px;height:62px;z-index:3;filter:drop-shadow(0 2px 2px rgba(50,8,15,.3))}
+      .x-seal{position:absolute;right:20px;bottom:64px;z-index:4;width:62px;height:62px;border:3px solid var(--ver);border-radius:6px;color:var(--ver);font:900 22px/1 var(--serif);display:none;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:.1em;background:rgba(200,50,43,.06);transform:rotate(-12deg);opacity:.9}
+      .x-g3 .x-seal{display:flex;animation:x-stamp .5s .6s cubic-bezier(.3,1.6,.6,1) both}
+      .x-g3 .x-card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,215,120,.55) 50%,transparent 65%);transform:translateX(-120%);animation:x-sweep 1.6s .4s ease-out 2}
+      .x-g2 .x-wrap{filter:drop-shadow(0 0 22px rgba(255,210,120,.55))}
+      .x-low .x-badge{background:#6B4A3A}
+      .x-low .x-bow g{stroke:#6B4A3A}.x-low .x-bow circle{fill:#6B4A3A}
+      .x-huajie{background:#FFF6E3;border:1.5px solid var(--ver);border-radius:14px;padding:12px 12px 10px;margin:0 4px 10px;box-shadow:inset 0 0 0 3px #FFF6E3,inset 0 0 0 4px rgba(200,50,43,.35)}
+      .x-huajie p{margin:0}
+      .x-huajie__t{font:900 20px/1.4 var(--serif);color:var(--ver);letter-spacing:.06em}
+      .x-huajie__s{font:500 12px/1.4 var(--serif);color:#8E4A50;margin-top:4px!important;letter-spacing:.12em}
+      .x-under{margin-top:22px;display:flex;flex-direction:column;align-items:center}
+      .x-count{font-size:14px;margin:14px 0 0;color:var(--gold)}
+      .x-conf{position:fixed;z-index:15;left:50%;top:40%;width:8px;height:12px;background:#F3D58A;pointer-events:none;animation:x-burst 1.4s ease-out forwards}
+      @keyframes x-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+      @keyframes x-shake{0%,100%{transform:rotate(0)}10%,50%,90%{transform:rotate(-12deg) translateY(-4px)}30%,70%{transform:rotate(12deg) translateY(-4px)}}
+      @keyframes x-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+      @keyframes x-fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+      @keyframes x-stamp{0%{transform:scale(2.6) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-12deg);opacity:.9}}
+      @keyframes x-sweep{to{transform:translateX(120%)}}
+      @keyframes x-burst{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+      @keyframes x-leapx{0%{transform:translateX(calc(var(--lx)*-1));opacity:0}8%{opacity:1}75%{transform:translateX(var(--lx));opacity:1}84%{transform:translateX(var(--lx));opacity:1}96%,100%{transform:translateX(var(--lx));opacity:0}}
+      @keyframes x-leapy{0%{transform:translateY(calc(var(--th)*.42));animation-timing-function:cubic-bezier(.3,.6,.55,1)}37.5%{transform:translateY(calc(var(--th)*-.5 - 46px));animation-timing-function:cubic-bezier(.45,0,.7,.4)}75%,100%{transform:translateY(calc(var(--th)*.42))}}
+      @keyframes x-squash{0%,74%{transform:scaleX(-1) scale(1)}78%{transform:scaleX(-1.12) scaleY(.82)}84%,100%{transform:scaleX(-1) scale(1)}}
+      @keyframes x-hop{0%,60%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-5px)}66%{transform:scale(1.05,.93)}}
+      @keyframes x-joy{0%{transform:translateY(0)}15%{transform:scale(1.12,.85)}50%{transform:translateY(-34px) rotate(-10deg) scale(1.08)}85%{transform:translateY(0) scale(1.15,.82)}100%{transform:translateY(0)}}
+      @keyframes x-run{from{transform:translateX(calc(50vw + 200px))}to{transform:translateX(calc(-50vw - 200px))}}
+      @keyframes x-trot{to{transform:translateY(-10px)}}
+      @keyframes x-pop{from{transform:scale(.4);opacity:0}}
+      @keyframes x-drift{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 320px))}}
+      @media (prefers-reduced-motion:reduce){.x-app *,.x-app *::after{animation:none!important;transition:none!important}.x-g3 .x-seal{opacity:.9}.x-flake,.x-conf{display:none}.x-leap{opacity:1}.x-drift svg{right:auto;left:var(--sx)}}
+      @media (max-height:720px){.x-tag{display:none}}
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sheep" viewBox="30 30 980 570"><path fill="currentColor" fill-rule="evenodd" d="M200,588C188,581 180,567 186,561C187,560 188,559 188,558C188,558 190,556 192,554C195,552 197,550 197,550C197,549 199,548 201,547C203,547 205,545 205,545C205,545 207,544 209,543C211,542 213,541 214,540C216,540 218,539 221,539C224,538 226,537 227,536C227,535 229,534 229,534C230,534 245,520 265,499C286,479 291,473 291,472C291,472 292,471 293,470C294,469 296,468 297,466C299,465 301,463 302,462C303,461 304,459 304,458C304,458 305,457 306,456C309,454 309,450 306,446C304,443 302,441 301,440C301,439 300,438 300,438C300,437 299,435 298,434C297,433 296,430 296,429C295,425 291,416 290,415C290,414 288,414 286,413C285,413 282,412 280,411C278,411 275,410 273,410C272,410 270,409 268,408C267,407 265,406 263,406C262,406 260,405 258,404C257,402 255,401 254,401C254,401 253,400 252,399C251,397 244,397 241,399C240,400 238,401 236,402C234,402 232,403 231,404C230,404 228,405 226,406C224,406 223,407 222,408C221,408 220,409 220,409C219,409 200,418 196,420C195,421 193,422 191,422C190,423 188,425 188,425C187,426 186,427 184,428C182,428 180,429 180,430C179,430 177,431 175,432C173,433 171,434 171,434C171,434 169,435 168,436C166,437 164,438 163,439C162,439 161,440 160,440C159,440 158,441 156,442C155,443 153,444 152,444C151,444 150,445 149,446C148,447 146,448 144,448C142,449 134,454 133,455C133,456 131,456 129,457C127,458 124,459 123,460C121,461 119,463 117,464C115,465 113,466 113,466C112,466 111,467 110,467C110,468 108,469 107,470C106,471 103,473 101,475C99,477 97,479 96,479C96,479 95,480 94,481C93,482 92,483 92,483C91,483 90,484 89,484C86,488 70,493 63,492C58,491 54,483 53,468C52,462 52,460 54,457C56,452 60,449 64,448C66,448 69,447 71,446C73,445 79,444 84,443C96,442 106,440 109,438C110,437 113,436 115,436C117,435 118,434 119,434C119,433 121,432 124,431C126,430 128,430 128,429C128,428 129,428 129,428C130,428 133,427 136,425C140,423 143,422 144,422C144,422 145,421 146,421C147,420 149,419 150,418C152,418 155,417 156,416C157,415 159,414 160,414C161,414 162,413 163,413C164,412 166,411 167,410C169,410 172,409 173,408C175,407 177,406 178,406C179,406 182,404 186,402C196,395 196,395 200,393C202,393 204,392 205,391C206,390 208,389 210,388C212,387 215,385 216,384C218,383 221,381 223,381C228,378 229,371 224,363C223,361 223,357 222,347L222,333L218,333C216,333 214,334 213,334C212,335 208,336 205,337C202,338 199,339 198,340C196,340 193,341 190,341C186,342 182,343 180,344C179,344 173,346 166,346C160,347 152,348 148,349C139,351 113,350 104,348C88,344 71,337 71,335C71,335 70,334 68,333C67,332 65,331 64,330C63,329 62,328 62,328C61,328 59,326 58,324C57,322 54,319 53,318C51,316 50,314 50,313C50,313 49,312 49,311C48,310 47,308 46,307C46,305 45,303 44,302C44,301 42,294 41,286C39,273 39,272 40,262C41,257 42,251 42,249C42,247 43,244 44,242C45,239 46,236 46,234C47,232 48,230 48,229C49,228 50,226 50,224C51,223 52,221 53,220C53,219 54,217 55,215C56,214 57,212 57,212C57,212 59,210 59,208C60,206 61,204 62,204C62,204 64,202 66,199C67,196 69,193 70,192C71,191 72,190 72,190C72,189 73,188 74,187C75,185 79,181 83,177C87,172 91,169 91,169C92,169 94,167 96,165C98,163 100,161 101,161C101,161 102,160 104,159C105,158 108,157 110,156C112,156 114,155 116,154C119,152 128,152 130,155C133,157 134,163 133,168C131,173 123,181 116,184C113,186 110,187 103,187C98,188 94,188 93,188C93,189 93,190 94,191C95,193 96,194 100,195C106,196 117,195 122,193C125,192 129,190 131,190C135,188 141,185 148,180C150,179 151,178 152,178C152,178 153,177 153,176C154,175 155,174 155,174C157,174 167,163 167,161C167,161 168,160 168,159C169,158 171,156 172,153C174,149 174,148 173,145C172,143 170,140 169,138C166,136 165,136 155,135C148,135 143,134 143,134C143,133 145,131 147,131C148,131 149,130 150,130C151,129 153,128 155,127C158,126 160,125 161,124C162,124 164,123 166,122C169,122 171,121 171,120C171,119 162,114 159,114C158,114 156,113 154,112C151,111 147,109 144,108C132,103 125,98 122,90C121,86 121,85 122,82C123,81 124,79 124,78C124,76 129,72 132,71C134,70 136,69 137,68C139,67 152,65 158,65C164,65 179,67 183,68C185,69 189,70 191,71C194,72 200,76 201,78C202,78 203,79 205,79C208,79 210,76 210,73C210,72 211,71 212,70C213,70 214,69 214,68C214,68 215,67 217,66C218,65 221,64 222,64C225,62 242,62 244,64C247,66 250,64 255,59C257,56 260,54 261,54C261,54 262,53 263,52C265,50 272,45 274,45C275,45 278,44 280,43C283,41 285,41 299,41C313,41 315,41 320,43C323,44 326,45 327,45C329,45 339,52 343,55C351,63 350,62 360,63C368,63 371,63 375,65C380,68 389,74 390,77C391,78 392,79 393,79C393,80 394,81 394,82C394,82 395,84 396,84C397,85 398,86 398,87C398,88 399,91 400,93C403,98 404,103 406,112C408,119 409,120 411,117C412,115 419,110 428,103C431,101 438,97 441,97C443,96 445,95 446,94C448,93 470,89 477,89C479,89 484,89 488,90C491,91 497,91 502,92C506,93 510,94 511,94C512,95 515,96 518,97C520,97 524,98 525,99C527,100 529,101 530,101C531,101 536,103 541,106C551,111 556,111 557,106C558,105 559,103 560,102C561,101 562,99 562,98C562,98 563,97 564,97C565,96 566,95 566,95C566,94 572,88 573,88C574,88 574,88 574,87C574,85 591,75 594,75C595,75 598,74 601,73C605,71 607,71 630,71C651,71 655,71 658,72C660,73 662,74 664,74C669,76 681,80 684,82C685,83 687,84 687,84C688,84 689,85 691,86C692,87 695,89 698,91C703,94 710,100 713,106C715,109 716,111 717,116C717,120 718,124 719,124C719,125 723,126 727,127C731,127 736,128 737,128C738,129 742,130 745,131C749,131 752,133 753,133C754,134 756,135 759,136C761,136 763,138 764,139C765,139 766,140 766,140C770,140 790,160 790,164C790,164 790,165 791,165C792,165 793,166 793,168C794,170 795,172 796,173C797,174 798,175 798,176C798,176 799,178 800,180C801,182 802,185 802,187C803,190 804,193 804,194C805,195 806,202 807,209C808,219 808,225 807,236C806,244 805,251 804,253C804,254 803,256 802,259C802,261 801,264 800,265C796,270 797,274 802,279C804,281 806,284 806,286C807,287 808,291 810,293L812,297L821,297C826,297 833,297 836,296C840,295 846,295 851,294C856,294 861,292 862,292C863,291 866,290 867,290C868,290 871,289 872,289C873,288 877,286 881,284C884,282 888,280 889,279C890,278 891,277 892,277C893,277 894,276 895,275C896,274 899,272 902,270C904,268 908,265 910,263C916,257 938,237 942,233C944,231 947,229 948,228C949,227 950,226 950,226C951,226 959,220 960,219C962,217 971,213 976,212L981,212L986,217C989,220 991,223 991,224C991,224 992,225 993,226C994,227 995,228 995,230C996,232 997,233 998,234C1000,236 1000,242 999,246C998,249 997,250 995,251C993,252 991,253 991,254C990,255 989,256 989,256C988,256 986,257 986,258C985,259 983,260 982,260C982,260 980,261 979,262C977,263 975,264 974,264C973,264 971,265 970,266C968,267 961,269 949,272C945,272 941,274 940,275C938,276 937,277 936,277C936,277 934,278 932,280C931,281 929,282 929,282C929,282 927,284 924,286C922,288 918,291 916,292C914,293 912,295 911,296C908,299 906,300 901,302C900,303 896,305 893,307C890,309 887,311 886,311C885,311 883,312 880,313C878,314 874,315 872,316C870,316 867,317 865,318C864,318 860,319 856,320C853,321 849,322 848,322C848,323 844,323 840,324C836,324 830,325 828,326C825,327 821,328 819,328C813,329 813,331 811,340C811,343 810,347 809,349C807,352 807,352 809,355C810,357 811,358 811,358C812,358 818,364 823,368C824,369 828,373 832,376C835,379 839,382 840,383C841,384 843,385 845,386C846,388 848,389 849,390C852,393 866,402 872,405C873,406 876,407 878,408C880,409 882,410 883,410C884,410 886,411 887,412C888,413 891,414 893,414C894,415 896,416 896,416C897,417 899,418 901,418C903,419 906,420 908,421C911,422 913,423 914,423C915,423 917,424 920,425C922,426 924,427 926,427C927,427 930,428 931,429C935,430 952,434 962,435C965,436 970,437 973,438C976,439 980,440 981,440C982,440 984,441 986,442C988,443 991,444 993,444C995,445 996,446 996,446C996,446 997,447 999,448C1004,449 1008,454 1006,457C1006,459 1005,461 1004,464C1003,466 1002,468 1001,469C1001,470 1000,471 1000,472C1000,474 994,483 991,486C990,487 988,488 987,489C985,492 981,491 976,488C973,486 969,484 966,483C964,482 962,481 961,480C960,479 959,478 958,478C958,478 957,478 957,477C957,476 956,476 954,475C951,474 947,471 939,463C936,460 932,457 931,457C930,457 927,456 926,455C924,454 920,453 918,452C910,451 903,448 900,447C899,446 895,445 892,444C890,444 886,443 883,442C881,441 878,440 878,440C877,440 875,439 873,438C871,437 869,436 868,436C867,436 865,435 864,434C863,433 860,432 858,432C857,431 855,430 854,429C853,429 851,428 850,427C848,426 846,425 846,424C845,424 844,423 844,423C843,423 842,422 841,421C840,420 838,419 836,419C835,418 834,417 833,416C832,415 831,414 831,414C830,414 829,413 828,412C827,411 825,409 823,408C821,407 818,404 816,403C815,402 813,401 813,401C813,401 809,398 805,394C796,385 793,383 789,383C785,383 784,384 771,396C769,398 765,400 764,401C762,402 759,403 758,404C757,405 755,406 754,406C753,406 751,407 750,408C749,409 747,410 746,410C745,410 742,411 740,412C737,413 731,414 722,415C704,416 705,416 700,426C699,428 696,431 694,434C692,436 690,438 690,438C690,440 674,455 671,457C669,457 668,458 668,459C668,460 665,462 659,466C658,466 656,467 656,468C656,468 654,469 652,470C650,471 648,472 648,473C648,474 647,474 646,474C645,474 643,475 642,476C639,478 628,483 627,483C626,483 624,484 623,485C622,486 619,487 617,487C615,488 613,489 612,489C612,490 608,491 604,492C601,492 597,494 596,494C596,495 591,496 587,496C582,496 577,497 575,498C569,500 533,500 526,498C523,497 519,496 516,496C513,496 510,495 508,494C505,493 503,492 502,492C500,492 485,487 482,485C481,484 478,483 476,483C475,482 473,481 472,481C471,480 469,479 468,478C467,478 465,477 464,476C462,475 459,473 454,470C450,468 449,468 444,463C438,457 435,456 433,459C432,460 431,461 431,461C430,461 428,462 425,463C422,465 417,466 414,466C411,467 407,468 404,469C399,470 381,470 374,469C360,466 357,465 354,463C349,461 344,461 339,465C336,467 333,469 332,470C329,471 318,480 314,485C311,488 307,492 306,493C304,494 270,529 268,532C266,534 253,546 250,548C249,549 246,554 246,556C246,557 245,560 243,562C241,564 240,567 240,567C240,569 222,586 220,586C219,586 218,587 216,588C213,591 206,591 200,588ZM158,219C158,211 158,209 160,208C161,207 162,205 163,204C164,202 166,201 167,200C169,199 170,198 170,198C170,198 172,196 174,194C178,192 180,192 187,191L196,191L198,194C201,199 202,206 199,208C197,210 196,214 198,215C198,216 199,215 201,214C202,213 204,212 205,212C205,212 206,211 207,211C207,210 209,208 211,207C216,203 221,199 223,195C224,193 225,192 225,192C226,192 226,191 226,191C226,190 227,188 228,186C231,182 233,173 231,167C230,163 228,161 220,159C217,158 215,158 210,159C206,160 202,161 200,161C198,162 196,163 195,164C194,164 193,165 192,165C191,165 189,166 187,168C185,169 183,170 182,170C181,170 180,170 180,171C180,172 179,173 177,174C175,175 173,176 172,177C171,178 169,179 167,180C166,182 164,183 164,184C163,185 161,187 158,189C154,195 151,200 150,204C149,205 148,207 147,208C145,211 145,218 148,222C149,224 151,226 151,226C152,226 153,227 154,228C157,231 157,228 158,219Z"/></symbol></svg>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="x-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.7" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+      <div class="x-app" id="app">
+        <div class="x-drift" aria-hidden="true">
+          <svg style="top:12%;width:150px;height:87px;--sx:8%;animation-duration:70s;animation-delay:-10s"><use href="#sheep"/></svg>
+          <svg style="top:38%;width:90px;height:52px;--sx:72%;animation-duration:52s;animation-delay:-34s"><use href="#sheep"/></svg>
+          <svg style="top:62%;width:210px;height:122px;--sx:20%;animation-duration:90s;animation-delay:-62s"><use href="#sheep"/></svg>
+          <svg style="top:84%;width:120px;height:70px;--sx:64%;animation-duration:60s;animation-delay:-22s"><use href="#sheep"/></svg>
+        </div>
+        <button class="x-pu" id="pu" type="button" aria-haspopup="dialog"><span>签谱</span></button>
+
+        <section class="x-screen" id="start" aria-label="摇一签">
+          <p class="x-year">二〇二七 · 丁未羊年</p>
+          <div class="x-head">
+            <h1 class="x-title" aria-label="你的新年上上签"><span aria-hidden="true"><i style="--i:0">你</i><i style="--i:1">的</i><i style="--i:2">新</i><i style="--i:3">年</i></span><span aria-hidden="true"><i style="--i:4">上</i><i style="--i:5">上</i><i style="--i:6">签</i></span></h1>
+            <p class="x-en"><span>BEST FORTUNE</span></p>
+          </div>
+          <div class="x-leap" aria-hidden="true"><div class="x-hopy"><span class="x-tap x-bleat"><svg class="x-sheep"><use href="#sheep"/></svg></span></div></div>
+          <div class="x-tubewrap">
+            <button class="x-tube" id="tube" type="button" aria-label="摇签筒">
+              <img src="tong.png" alt="玫瑰色皮质签筒，插着八支刻有羊字的竹签" />
+              <span class="x-tag">上上签</span>
+            </button>
+          </div>
+          <div class="x-cta-wrap">
+            <button class="x-cta" id="go" type="button">摇一签</button>
+            <button class="x-wishlink" id="wishBtn" type="button">许个愿</button>
+            <p class="x-cue" id="cue">点按钮或摇一摇手机</p>
+          </div>
+          <p class="x-foot">六十甲子签 · 皮壳出品 · 仅供娱乐</p>
+        </section>
+
+        <section class="x-screen x-off" id="slip" aria-label="你的签" aria-live="polite">
+          <div class="x-wrap">
+            <svg class="x-bow" viewBox="0 0 62 62" aria-hidden="true"><g fill="none" stroke="#C8322B" stroke-width="3" stroke-linecap="round"><path d="M31 24c-10-14-24-8-18 2s18-2 18-2zM31 24c4-16 20-14 16-3s-16 3-16 3z"/><path d="M31 24l-8 30M31 24l12 28"/></g><circle cx="31" cy="24" r="4" fill="#C8322B"/></svg>
+            <div class="x-card">
+              <div class="x-badge" id="name">钱包回血签</div>
+              <p class="x-benming" id="benming" hidden>本命年头签</p>
+              <p class="x-story" id="story"></p>
+              <p class="x-wish" id="wishLine" hidden></p>
+              <div class="x-row">
+                <div class="x-side"><b>宜</b> · <span id="yi"></span></div>
+                <div class="x-main" id="main"></div>
+                <div class="x-side"><b>忌</b> · <span id="ji"></span></div>
+              </div>
+              <span class="x-tap x-cwrap x-bleat"><svg class="x-sheep x-cgoat" aria-hidden="true"><use href="#sheep"/></svg></span>
+              <div class="x-huajie" id="huajie" hidden>
+                <p class="x-huajie__t" id="huajieT"></p>
+                <p class="x-huajie__s">签有上下，事在人为</p>
+              </div>
+              <div class="x-box">
+                <p class="x-quote" id="quote"></p>
+                <p class="x-src" id="src"></p>
+                <p class="x-grade" id="grade">中吉签 · 第一签</p>
+                <p class="x-small" style="color:#8E4A50;margin-top:4px">2027 丁未羊年 · 开年一签</p>
+              </div>
+              <p class="x-small" id="triple" style="color:var(--ver);font-weight:700;margin-top:10px" hidden>🐑🐑🐑 你触发了三羊开泰</p>
+              <p class="x-cfoot">皮壳出品 · 仅供娱乐</p>
+            </div>
+            <div class="x-seal" aria-hidden="true">上上</div>
+            <div class="x-wstamp" aria-hidden="true">已许愿</div>
+          </div>
+          <div class="x-under">
+            <button class="x-btn" id="again" type="button">再摇一签</button>
+            <button class="x-btn" id="backBook" type="button" hidden>返回签谱</button>
+            <p class="x-small" id="lowHint" hidden>下签也是签，截图留个纪念 😌</p>
+            <p class="x-count" id="count">你已经数了 1 只羊（摇了 1 签）</p>
+            <p class="x-got-n" id="gotN">已收集 0 / 60 签</p>
+            <div class="x-set" aria-label="本次集签"><span data-g="上上签">上上</span><span data-g="上吉签">上吉</span><span data-g="中吉签">中吉</span><span data-g="下签">下</span><span data-g="下下签">下下</span></div>
+            <p class="x-done" id="done" hidden>集齐五品签 🎉</p>
+            <p class="x-hint">截图发给朋友，看看 TA 摇到哪支 👀</p>
+          </div>
+        </section>
+
+        <div class="x-dim" id="dim" aria-hidden="true"></div>
+        <div class="x-stick" id="stick" aria-hidden="true"><div class="x-stk"></div><div class="x-stick__in"><i><svg><use href="#sheep"/></svg></i><span id="stickGrade">中吉签</span><b></b><span id="stickNum">第一签</span><span class="x-stick__era" id="stickEra">丁未</span></div></div>
+        <div class="x-parade" id="parade" hidden aria-live="polite"><div class="x-run" aria-hidden="true"><span><svg><use href="#sheep"/></svg></span><span><svg><use href="#sheep"/></svg></span><span><svg><use href="#sheep"/></svg></span></div><p class="x-banner">三羊开泰 · 彩蛋</p></div>
+        <div class="x-sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+          <div class="x-sheet__card">
+            <button class="x-close" id="sheetX" type="button" aria-label="关闭">×</button>
+            <h2 id="sheetT">写下你 2027 最想实现的一件事</h2>
+            <p class="x-sheet__sub">心愿会写在你的签纸上，60 支签照常随机</p>
+            <input id="wishIn" type="text" maxlength="16" placeholder="比如：存下第一个十万" autocomplete="off" aria-label="你的心愿（可不写）" />
+            <p class="x-wn"><span id="wishN">0</span>/16 · 可不写</p>
+            <button class="x-btn" id="wishGo" type="button">许好了，摇签</button>
+          </div>
+        </div>
+        <div class="x-book" id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bookT">
+          <div class="x-book__top">
+            <h2 id="bookT">六十甲子签谱</h2>
+            <button class="x-close" id="bookX" type="button" aria-label="关闭签谱">×</button>
+          </div>
+          <div class="x-tabs" role="tablist"><button type="button" role="tab" id="tabMine" aria-selected="true">我摇过的</button><button type="button" role="tab" id="tabAll" aria-selected="false">全部六十签</button></div>
+          <p class="x-book__stat" id="bookStat"></p>
+          <div class="x-book__body" id="bookBody" role="tabpanel"></div>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      const SIGNS = [
+        {"no":1,"num":"第一签","ganzhi":"甲子","name":"上岸签","col1":"你正在憋的那件事","col2":"会有好结果","yi":"继续憋","ji":"提前放弃","dianGu":"一鸣惊人","quote":"「不鸣则已，一鸣惊人」","source":"——《史记·滑稽列传》","grade":"上上签"},
+        {"no":2,"num":"第二签","ganzhi":"乙丑","name":"锦上添花签","col1":"好事不止一件","col2":"一件接一件","yi":"多笑","ji":"说丧气话","dianGu":"锦上添花","quote":"「丽唱仍添锦上花」","source":"——王安石《即事》","grade":"上上签"},
+        {"no":3,"num":"第三签","ganzhi":"丙寅","name":"家人签","col1":"爸妈今年","col2":"身体都挺好","yi":"常打电话","ji":"只发红包","dianGu":"陆绩怀橘","quote":"「报得三春晖」","source":"——孟郊《游子吟》","grade":"中吉签"},
+        {"no":4,"num":"第四签","ganzhi":"丁卯","name":"技能签","col1":"今年学会","col2":"一样新本事","yi":"每天练一点","ji":"三分钟热度","dianGu":"铁杵成针","quote":"「不积跬步，无以至千里」","source":"——《荀子·劝学》","grade":"中吉签"},
+        {"no":5,"num":"第五签","ganzhi":"戊辰","name":"毛孩子签","col1":"家里的毛孩子","col2":"今年健健康康","yi":"多陪玩","ji":"乱喂零食","dianGu":"放翁狸奴","quote":"「我与狸奴不出门」","source":"——陆游《十一月四日风雨大作》","grade":"中吉签"},
+        {"no":6,"num":"第六签","ganzhi":"己巳","name":"知己签","col1":"今年交到","col2":"一个聊得来的人","yi":"先开口","ji":"端着","dianGu":"高山流水","quote":"「海内存知己，天涯若比邻」","source":"——王勃《送杜少府之任蜀州》","grade":"上吉签"},
+        {"no":7,"num":"第七签","ganzhi":"庚午","name":"心想事成签","col1":"你惦记很久的事","col2":"今年能成","yi":"说出来","ji":"憋在心里","dianGu":"愚公移山","quote":"「有志者事竟成也」","source":"——《后汉书·耿弇传》","grade":"上上签"},
+        {"no":8,"num":"第八签","ganzhi":"辛未","name":"躺赢签","col1":"有些事不用你使劲","col2":"它自己成了","yi":"沉住气","ji":"瞎折腾","dianGu":"老子无为","quote":"「无为而无不为」","source":"——《老子》第四十八章","grade":"上上签"},
+        {"no":9,"num":"第九签","ganzhi":"壬申","name":"少交学费签","col1":"踩过的坑","col2":"都会变成你的眼力","yi":"多问一句","ji":"手慢无就下单","dianGu":"放翁课子","quote":"「绝知此事要躬行」","source":"——陆游《冬夜读书示子聿》","grade":"中吉签"},
+        {"no":10,"num":"第十签","ganzhi":"癸酉","name":"安心签","col1":"今年不再","col2":"为小事失眠","yi":"写下来","ji":"反复想","dianGu":"杞人忧天","quote":"「杞国有人忧天地崩坠」","source":"——《列子·天瑞》","grade":"中吉签"},
+        {"no":11,"num":"第十一签","ganzhi":"甲戌","name":"拖延签","col1":"今年的计划","col2":"容易拖到年底","yi":"今天就做","ji":"明天再说","dianGu":"钱福明日","quote":"「明日复明日，明日何其多」","source":"——钱福《明日歌》","grade":"下签","huajie":"先做五分钟"},
+        {"no":12,"num":"第十二签","ganzhi":"乙亥","name":"清醒签","col1":"不冲动消费","col2":"不冲动辞职","yi":"睡一觉再说","ji":"上头","dianGu":"文子三思","quote":"「三思而后行」","source":"——《论语·公冶长》","grade":"中吉签"},
+        {"no":13,"num":"第十三签","ganzhi":"丙子","name":"升职签","col1":"今年的努力","col2":"领导都看见了","yi":"主动汇报","ji":"闷头干","dianGu":"毛遂自荐","quote":"「乃颖脱而出」","source":"——《史记·平原君列传》","grade":"上吉签"},
+        {"no":14,"num":"第十四签","ganzhi":"丁丑","name":"周末签","col1":"今年的周末","col2":"不加班不被打扰","yi":"关掉工作群","ji":"秒回消息","dianGu":"偷得浮生","quote":"「偷得浮生半日闲」","source":"——李涉《题鹤林寺僧舍》","grade":"中吉签"},
+        {"no":15,"num":"第十五签","ganzhi":"戊寅","name":"理财签","col1":"今年的钱","col2":"放对了地方","yi":"先存后花","ji":"听人乱投","dianGu":"量入为出","quote":"「量入以为出」","source":"——《礼记·王制》","grade":"中吉签"},
+        {"no":16,"num":"第十六签","ganzhi":"己卯","name":"头发签","col1":"今年掉得少一点","col2":"长得快一点","yi":"早点睡","ji":"熬夜改方案","dianGu":"杜甫搔首","quote":"「白头搔更短」","source":"——杜甫《春望》","grade":"中吉签"},
+        {"no":17,"num":"第十七签","ganzhi":"庚辰","name":"白忙签","col1":"有些努力","col2":"暂时看不到回报","yi":"沉住气","ji":"半途放弃","dianGu":"卧薪尝胆","quote":"「苦心人，天不负」","source":"——蒲松龄自勉联","grade":"下下签","huajie":"换个方向再试一次"},
+        {"no":18,"num":"第十八签","ganzhi":"辛巳","name":"钱包回血签","col1":"今年花出去的钱","col2":"会以另一种方式回来","yi":"比价三家","ji":"凌晨下单","dianGu":"太白散金","quote":"「千金散尽还复来」","source":"——李白《将进酒》","grade":"中吉签"},
+        {"no":19,"num":"第十九签","ganzhi":"壬午","name":"脱单签","col1":"今年身边","col2":"会多一个人","yi":"答应约饭","ji":"太挑","dianGu":"月下老人","quote":"「愿普天下有情的都成了眷属」","source":"——王实甫《西厢记》","grade":"上吉签"},
+        {"no":20,"num":"第二十签","ganzhi":"癸未","name":"灵感签","col1":"今年脑子里","col2":"好点子不断","yi":"随手记下","ji":"想想就算","dianGu":"梦笔生花","quote":"「妙手偶得之」","source":"——陆游《文章》","grade":"上吉签"},
+        {"no":21,"num":"第二十一签","ganzhi":"甲申","name":"运动签","col1":"今年坚持下来","col2":"身体会谢谢你","yi":"每天半小时","ji":"办卡不去","dianGu":"闻鸡起舞","quote":"「中夜闻荒鸡鸣」","source":"——《晋书·祖逖传》","grade":"上吉签"},
+        {"no":22,"num":"第二十二签","ganzhi":"乙酉","name":"捡漏签","col1":"逛集市几十块","col2":"也能淘到心头好","yi":"先看再砍","ji":"当场上头","dianGu":"伯乐相马","quote":"「世有伯乐，然后有千里马」","source":"——韩愈《马说》","grade":"上吉签"},
+        {"no":23,"num":"第二十三签","ganzhi":"丙戌","name":"副业签","col1":"下班后的小爱好","col2":"今年开始赚钱","yi":"先发第一条","ji":"只想不做","dianGu":"卖油翁","quote":"「无他，但手熟尔」","source":"——欧阳修《卖油翁》","grade":"上吉签"},
+        {"no":24,"num":"第二十四签","ganzhi":"丁亥","name":"健康签","col1":"今年少生病","col2":"体检报告好看点","yi":"动起来","ji":"久坐不起","dianGu":"华佗五禽","quote":"「人体欲得劳动」","source":"——《三国志·华佗传》","grade":"上吉签"},
+        {"no":25,"num":"第二十五签","ganzhi":"戊子","name":"小确幸签","col1":"快递早到电梯刚好","col2":"奶茶第二杯半价","yi":"出门走走","ji":"宅到发霉","dianGu":"东坡清欢","quote":"「人间有味是清欢」","source":"——苏轼《浣溪沙》","grade":"中吉签"},
+        {"no":26,"num":"第二十六签","ganzhi":"己丑","name":"靠谱签","col1":"今年说到的事","col2":"你都做到了","yi":"少承诺","ji":"随口答应","dianGu":"季布一诺","quote":"「不如得季布一诺」","source":"——《史记·季布栾布列传》","grade":"中吉签"},
+        {"no":27,"num":"第二十七签","ganzhi":"庚寅","name":"开窍签","col1":"纠结很久的事","col2":"某天突然想通了","yi":"放过自己","ji":"翻聊天记录","dianGu":"柳暗花明","quote":"「柳暗花明又一村」","source":"——陆游《游山西村》","grade":"上吉签"},
+        {"no":28,"num":"第二十八签","ganzhi":"辛卯","name":"老朋友签","col1":"会有老朋友突然找你","col2":"不是借钱","yi":"先回消息","ji":"已读不回","dianGu":"有朋远来","quote":"「有朋自远方来」","source":"——《论语·学而》","grade":"中吉签"},
+        {"no":29,"num":"第二十九签","ganzhi":"壬辰","name":"早睡签","col1":"今年会在十二点前","col2":"放下手机","yi":"关灯","ji":"再刷一个","dianGu":"岐伯论养","quote":"「起居有常」","source":"——《黄帝内经·素问》","grade":"中吉签"},
+        {"no":30,"num":"第三十签","ganzhi":"癸巳","name":"存款签","col1":"年底看余额","col2":"不用先深吸一口气","yi":"记账","ji":"看到就买","dianGu":"朱子治家","quote":"「宜未雨而绸缪」","source":"——《朱子家训》","grade":"中吉签"},
+        {"no":31,"num":"第三十一签","ganzhi":"甲午","name":"贵人签","col1":"今年有人","col2":"愿意拉你一把","yi":"开口求助","ji":"一个人硬扛","dianGu":"萧何追韩信","quote":"「国士无双」","source":"——《史记·淮阴侯列传》","grade":"上上签"},
+        {"no":32,"num":"第三十二签","ganzhi":"乙未","name":"嘴快签","col1":"今年说话","col2":"容易得罪人","yi":"想好再说","ji":"群里吐槽","dianGu":"驷不及舌","quote":"「驷不及舌」","source":"——《论语·颜渊》","grade":"下签","huajie":"吐槽先发给文件传输助手"},
+        {"no":33,"num":"第三十三签","ganzhi":"丙申","name":"美食签","col1":"今年吃到","col2":"好几家宝藏小店","yi":"跟着本地人走","ji":"只点外卖","dianGu":"东坡啖荔","quote":"「日啖荔枝三百颗」","source":"——苏轼《惠州一绝》","grade":"中吉签"},
+        {"no":34,"num":"第三十四签","ganzhi":"丁酉","name":"体重签","col1":"体重秤今年","col2":"会对你温柔一点","yi":"走路回家","ji":"夜宵第二轮","dianGu":"夫子慎食","quote":"「不多食」","source":"——《论语·乡党》","grade":"中吉签"},
+        {"no":35,"num":"第三十五签","ganzhi":"戊戌","name":"读书签","col1":"今年读完","col2":"几本想读的书","yi":"每天十页","ji":"只买不读","dianGu":"凿壁偷光","quote":"「读书破万卷」","source":"——杜甫《奉赠韦左丞丈二十二韵》","grade":"中吉签"},
+        {"no":36,"num":"第三十六签","ganzhi":"己亥","name":"少加班签","col1":"今年的加班","col2":"比去年少一半","yi":"提高效率","ji":"假装很忙","dianGu":"庖丁解牛","quote":"「游刃必有余地矣」","source":"——《庄子·养生主》","grade":"中吉签"},
+        {"no":37,"num":"第三十七签","ganzhi":"庚子","name":"准时下班签","col1":"今年到点关电脑","col2":"你会特别帅","yi":"六点整起身","ji":"秒回收到","dianGu":"渊明归田","quote":"「归去来兮」","source":"——陶渊明《归去来兮辞》","grade":"中吉签"},
+        {"no":38,"num":"第三十八签","ganzhi":"辛丑","name":"积善签","col1":"今年帮过的人","col2":"会把好运还给你","yi":"顺手帮一把","ji":"斤斤计较","dianGu":"积善余庆","quote":"「积善之家，必有余庆」","source":"——《周易·文言》","grade":"中吉签"},
+        {"no":39,"num":"第三十九签","ganzhi":"壬寅","name":"自律签","col1":"定下的小目标","col2":"今年坚持住了","yi":"写打卡表","ji":"明天再说","dianGu":"曾子三省","quote":"「吾日三省吾身」","source":"——《论语·学而》","grade":"中吉签"},
+        {"no":40,"num":"第四十签","ganzhi":"癸卯","name":"团圆签","col1":"今年想见的人","col2":"都能见到","yi":"多回家","ji":"说下次吧","dianGu":"千里婵娟","quote":"「但愿人长久」","source":"——苏轼《水调歌头》","grade":"上吉签"},
+        {"no":41,"num":"第四十一签","ganzhi":"甲辰","name":"搬家签","col1":"今年住的地方","col2":"会更舒服","yi":"扔掉旧东西","ji":"什么都舍不得","dianGu":"孟母三迁","quote":"「昔孟母，择邻处」","source":"——《三字经》","grade":"上吉签"},
+        {"no":42,"num":"第四十二签","ganzhi":"乙巳","name":"搞钱签","col1":"上班认真下班搞钱","col2":"周末躺平","yi":"先做一个","ji":"只收藏不做","dianGu":"陶朱货殖","quote":"「天下熙熙，皆为利来」","source":"——《史记·货殖列传》","grade":"上吉签"},
+        {"no":43,"num":"第四十三签","ganzhi":"丙午","name":"不被画饼签","col1":"老板画的饼","col2":"你一眼分得清","yi":"白纸黑字","ji":"明年一定","dianGu":"画饼充饥","quote":"「名如画地作饼，不可啖也」","source":"——《三国志·卢毓传》","grade":"上吉签"},
+        {"no":44,"num":"第四十四签","ganzhi":"丁未","name":"羊年头签","col1":"二〇二七是你的年","col2":"想做的都来得及","yi":"先开个头","ji":"等准备好","dianGu":"三阳开泰","quote":"「小往大来，吉，亨」","source":"——《周易·泰卦》","grade":"上上签"},
+        {"no":45,"num":"第四十五签","ganzhi":"戊申","name":"亡羊签","col1":"今年可能","col2":"有一笔意外开销","yi":"留点应急钱","ji":"借钱不写条","dianGu":"亡羊补牢","quote":"「亡羊而补牢，未为迟也」","source":"——《战国策·楚策》","grade":"下下签","huajie":"存款分一份不动"},
+        {"no":46,"num":"第四十六签","ganzhi":"己酉","name":"出逃签","col1":"想去的地方","col2":"今年真的去了","yi":"先订票","ji":"等下次","dianGu":"太白入京","quote":"「仰天大笑出门去」","source":"——李白《南陵别儿童入京》","grade":"中吉签"},
+        {"no":47,"num":"第四十七签","ganzhi":"庚戌","name":"不生气签","col1":"气人的事","col2":"左耳进右耳出","yi":"想开点","ji":"钻牛角尖","dianGu":"塞翁失马","quote":"「此何遽不为福乎」","source":"——《淮南子·人间训》","grade":"中吉签"},
+        {"no":48,"num":"第四十八签","ganzhi":"辛亥","name":"好脾气签","col1":"今年遇事","col2":"先笑再说","yi":"深呼吸","ji":"当场发火","dianGu":"六尺巷","quote":"「小不忍，则乱大谋」","source":"——《论语·卫灵公》","grade":"中吉签"},
+        {"no":49,"num":"第四十九签","ganzhi":"壬子","name":"好眠签","col1":"今年倒头就睡","col2":"一觉到天亮","yi":"放下手机","ji":"睡前刷剧","dianGu":"陈抟高卧","quote":"「春眠不觉晓」","source":"——孟浩然《春晓》","grade":"上吉签"},
+        {"no":50,"num":"第五十签","ganzhi":"癸丑","name":"断舍离签","col1":"今年扔掉的东西","col2":"比买的多","yi":"一周清一格","ji":"囤着以后用","dianGu":"颜回箪瓢","quote":"「回也不改其乐」","source":"——《论语·雍也》","grade":"中吉签"},
+        {"no":51,"num":"第五十一签","ganzhi":"甲寅","name":"考试签","col1":"今年的考试","col2":"会的都考到","yi":"多刷一遍","ji":"临时抱佛脚","dianGu":"悬梁刺股","quote":"「锲而不舍，金石可镂」","source":"——《荀子·劝学》","grade":"上吉签"},
+        {"no":52,"num":"第五十二签","ganzhi":"乙卯","name":"顺利签","col1":"今年办事","col2":"一路绿灯","yi":"早点出发","ji":"拖到最后","dianGu":"势如破竹","quote":"「譬如破竹」","source":"——《晋书·杜预传》","grade":"上吉签"},
+        {"no":53,"num":"第五十三签","ganzhi":"丙辰","name":"桃花签","col1":"会有人主动找你聊天","col2":"不是客服","yi":"多出门","ji":"在家等","dianGu":"桃夭宜家","quote":"「桃之夭夭，灼灼其华」","source":"——《诗经·周南·桃夭》","grade":"上吉签"},
+        {"no":54,"num":"第五十四签","ganzhi":"丁巳","name":"加薪签","col1":"今年的工资条","col2":"会让你笑一下","yi":"谈一次","ji":"不好意思开口","dianGu":"冯谖弹铗","quote":"「长铗归来乎」","source":"——《战国策·齐策》","grade":"上吉签"},
+        {"no":55,"num":"第五十五签","ganzhi":"戊午","name":"慢热签","col1":"今年开头","col2":"小事有点不顺","yi":"慢一点","ji":"硬刚","dianGu":"行百里者","quote":"「行百里者半九十」","source":"——《战国策·秦策》","grade":"下签","huajie":"先办最小的那一件"},
+        {"no":56,"num":"第五十六签","ganzhi":"己未","name":"钱包漏风签","col1":"今年的钱","col2":"有点留不住","yi":"记账","ji":"冲动下单","dianGu":"温公训俭","quote":"「由俭入奢易，由奢入俭难」","source":"——司马光《训俭示康》","grade":"下签","huajie":"卸载两个购物App"},
+        {"no":57,"num":"第五十七签","ganzhi":"庚申","name":"旅行签","col1":"今年的照片","col2":"会比去年多很多","yi":"说走就走","ji":"攻略做一年","dianGu":"霞客远游","quote":"「读万卷书，行万里路」","source":"——董其昌《画旨》","grade":"中吉签"},
+        {"no":58,"num":"第五十八签","ganzhi":"辛酉","name":"摸鱼签","col1":"你摸鱼的时候","col2":"老板刚好在开会","yi":"切屏要快","ji":"外放声音","dianGu":"庄惠观鱼","quote":"「子非鱼，安知鱼之乐」","source":"——《庄子·秋水》","grade":"中吉签"},
+        {"no":59,"num":"第五十九签","ganzhi":"壬戌","name":"背锅签","col1":"今年偶尔","col2":"会替别人背锅","yi":"留好记录","ji":"口头答应","dianGu":"瓜田李下","quote":"「瓜田不纳履，李下不正冠」","source":"——《乐府诗集·君子行》","grade":"下签","huajie":"重要的事发消息确认"},
+        {"no":60,"num":"第六十签","ganzhi":"癸亥","name":"犯困签","col1":"今年上午","col2":"常常醒不过来","yi":"早睡","ji":"熬夜追剧","dianGu":"宰予昼寝","quote":"「朽木不可雕也」","source":"——《论语·公冶长》","grade":"下签","huajie":"今晚十一点关灯"}
+      ];
+      function fitQuote() {
+        const q = document.getElementById("quote");
+        if (!q || !q.clientWidth) return;
+        let sz = 15; q.style.fontSize = sz + "px";
+        while (q.scrollWidth > q.clientWidth && sz > 12) { sz -= 0.5; q.style.fontSize = sz + "px"; }
+      }
+      if (window.ResizeObserver) new ResizeObserver(fitQuote).observe(document.getElementById("quote"));
+      addEventListener("resize", fitQuote);
+      const CARDS = SIGNS.map((s) => Object.assign({ g: s.grade }, s));
+      const $ = (id) => document.getElementById(id);
+      const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const wait = (ms) => new Promise((r) => setTimeout(r, RM ? Math.min(ms, 150) : ms));
+
+      /* gold flakes */
+      const app = $("app");
+      if (!RM) for (let k = 0; k < 8; k++) { const f = document.createElement("span"); f.className = "x-flake"; f.style.left = Math.random() * 100 + "%"; f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); f.style.animationDuration = 16 + Math.random() * 10 + "s"; f.style.animationDelay = -Math.random() * 12 + "s"; f.style.transform = `scale(${0.5 + Math.random()})`; app.insertBefore(f, app.firstChild); }
+
+      /* ---------- audio ---------- */
+      let ctx, master, bgmOn = false, noiseBuf;
+      function initAudio() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+          ctx = new AC(); master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+          noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        }
+        if (ctx.state === "suspended") ctx.resume();
+        if (!bgmOn) { bgmOn = true; startBgm(); }
+      }
+      function tone(f, t, dur, type, vol, out) {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(out || master); o.start(t); o.stop(t + dur + 0.05);
+      }
+      function pluck(f, t, vol, out) { tone(f, t, 0.7, "triangle", vol, out); tone(f * 2, t, 0.25, "sine", vol * 0.4, out); tone(f * 3, t, 0.08, "square", vol * 0.05, out); }
+      function bell(f, t, vol, out) { tone(f, t, 1.6, "sine", vol, out); tone(f * 2.76, t, 0.6, "sine", vol * 0.35, out); tone(f * 5.4, t, 0.25, "sine", vol * 0.15, out); }
+      function noise(t, dur, freq, q, vol, sweep) {
+        const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf; b.type = "bandpass"; b.frequency.setValueAtTime(freq, t); b.Q.value = q;
+        if (sweep) b.frequency.exponentialRampToValueAtTime(sweep, t + dur);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(b); b.connect(g); g.connect(master); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+      }
+      function drum(t, vol, out) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.18); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.3); }
+      const SC = [196, 220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
+      const MEL = [2, 3, 4, 3, 5, 4, 3, -9, 4, 5, 7, 5, 4, 3, 2, -9, 3, 4, 5, 4, 3, 2, 0, -9, 2, 3, 4, 5, 6, 5, 7, -9];
+      const BASS = [2, 2, 5, 0, 3, 0, 2, 2];
+      function startBgm() {
+        const bus = ctx.createGain(); bus.gain.value = 0.15; bus.connect(master);
+        const e = 60 / 105 / 2; let step = 0, next = ctx.currentTime + 0.1;
+        setInterval(() => {
+          while (next < ctx.currentTime + 0.25) {
+            const s = step % 32, m = MEL[s];
+            if (m >= 0) pluck(SC[m], next, 0.5, bus);
+            if (s % 4 === 0) { pluck(SC[BASS[s / 4]] / 2, next, 0.45, bus); drum(next, 0.6, bus); }
+            if (s % 8 === 6) drum(next, 0.25, bus);
+            if (s % 16 === 0) bell(SC[7 + (s / 16) * 2], next, 0.18, bus);
+            next += e; step++;
+          }
+        }, 60);
+      }
+      const sfx = {
+        click() { if (ctx) noise(ctx.currentTime, 0.04, 2500, 4, 0.3); },
+        rattle() { const t = ctx.currentTime; for (let i = 0; i < 18; i++) noise(t + i * 0.055 + Math.random() * 0.02, 0.03, 1400 + Math.random() * 1400, 6, 0.5); },
+        clack() { const t = ctx.currentTime; noise(t, 0.06, 900, 5, 0.9); tone(520, t, 0.12, "triangle", 0.4); noise(t + 0.09, 0.04, 1300, 5, 0.4); },
+        swish() { noise(ctx.currentTime, 0.45, 600, 1.2, 0.35, 4000); },
+        tok() { const t = ctx.currentTime; tone(196, t, 0.18, "sine", 0.55); tone(392, t, 0.06, "triangle", 0.12); noise(t, 0.05, 520, 3, 0.35); },
+        chime() { const t = ctx.currentTime; [5, 6, 7, 8, 9].forEach((d, i) => bell(SC[d], t + i * 0.09, 0.22)); },
+        bells() { const t = ctx.currentTime; [4, 5, 7, 5, 7, 9].forEach((d, i) => bell(SC[d] * 2, t + i * 0.1, 0.2)); bell(SC[7], t + 0.7, 0.25); },
+        bleat() {
+          const t = ctx.currentTime, o = ctx.createOscillator(), lfo = ctx.createOscillator(), ld = ctx.createGain(), f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g2 = ctx.createGain(), g = ctx.createGain();
+          o.type = "sawtooth"; o.frequency.setValueAtTime(320, t); o.frequency.linearRampToValueAtTime(295, t + 0.45);
+          lfo.frequency.value = 7; ld.gain.value = 16; lfo.connect(ld); ld.connect(o.frequency);
+          f1.type = "bandpass"; f1.frequency.value = 900; f1.Q.value = 4; f2.type = "bandpass"; f2.frequency.value = 2400; f2.Q.value = 6; g2.gain.value = 0.5;
+          o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g2); g2.connect(g);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.04); g.gain.exponentialRampToValueAtTime(0.5, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+          g.connect(master); o.start(t); lfo.start(t); o.stop(t + 0.5); lfo.stop(t + 0.5);
+        },
+        shimmer() { const t = ctx.currentTime; for (let i = 0; i < 10; i++) tone(1600 + i * 180, t + i * 0.05, 0.5, "sine", 0.06); },
+        fanfare() {
+          const t = ctx.currentTime; [82, 110, 164, 221].forEach((f, i) => tone(f, t, 3.2, "sine", 0.5 / (i + 1)));
+          noise(t, 1.2, 300, 0.8, 0.25);
+          [2, 4, 5, 7, 8, 9].forEach((d, i) => bell(SC[d] * 2, t + 0.4 + i * 0.12, 0.2));
+        }
+      };
+      const play = (k) => { if (ctx) sfx[k](); };
+      ["pointerdown", "click", "keydown"].forEach((t) => document.addEventListener(t, initAudio, true));
+
+      /* ---------- draw ---------- */
+      let busy = false, count = 0;
+      const recent = [];
+      function pick() {
+        const r = Math.random(), g = r < 0.08 ? "上上签" : r < 0.38 ? "上吉签" : r < 0.94 ? "中吉签" : r < 0.99 ? "下签" : "下下签";
+        const all = CARDS.filter((c) => c.g === g);
+        let pool = all.filter((c) => !recent.includes(c.no));
+        if (!pool.length) { const old = recent.filter((n) => all.some((c) => c.no === n)); pool = all.filter((c) => c.no === old[0]); }
+        const c = pool[Math.floor(Math.random() * pool.length)];
+        recent.push(c.no); if (recent.length > 10) recent.shift();
+        return c;
+      }
+      function confetti() {
+        if (RM) return;
+        for (let k = 0; k < 40; k++) {
+          const c = document.createElement("span"); c.className = "x-conf"; const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 200;
+          c.style.setProperty("--x", Math.cos(a) * d + "px"); c.style.setProperty("--y", Math.sin(a) * d + 120 + "px"); c.style.setProperty("--r", Math.random() * 900 + "deg");
+          c.style.background = ["#F3D58A", "#E7BE5C", "#FFF1C9", "#C8322B"][k % 4]; app.appendChild(c); setTimeout(() => c.remove(), 1500);
+        }
+      }
+      function fill(c) {
+        const num = c.num;
+        $("name").textContent = c.name; $("yi").textContent = c.yi; $("ji").textContent = c.ji;
+        $("story").textContent = "典故 · " + c.dianGu;
+        $("benming").hidden = c.no !== 44;
+        const main = $("main"); main.innerHTML = "";
+        const parts = [c.col1, c.col2];
+        const longest = Math.max(...parts.map((p) => p.length));
+        main.style.fontSize = Math.max(26, Math.min(34, Math.floor(260 / (longest * 1.08)))) + "px";
+        parts.forEach((p) => { const s = document.createElement("span"); s.textContent = p; main.appendChild(s); });
+        $("quote").textContent = c.quote; $("src").textContent = c.source; fitQuote();
+        $("grade").textContent = num + " · " + c.ganzhi + " · " + c.g.replace(/签$/, "");
+        const low = !!c.huajie;
+        $("huajie").hidden = !low; $("huajieT").textContent = low ? "化解 · " + c.huajie : "";
+        $("lowHint").hidden = !low;
+        $("stickNum").textContent = num; $("stickEra").textContent = c.ganzhi; $("stickGrade").textContent = c.g; $("stick").classList.toggle("x-top", c.g === "上上签");
+        $("count").textContent = "你已经数了 " + count + " 只羊（摇了 " + count + " 签）";
+        $("triple").hidden = count % 3 !== 0;
+        $("wishLine").hidden = !wish; $("wishLine").textContent = "心愿 · 「" + wish + "」";
+        $("slip").classList.toggle("x-wished", !!wish);
+      }
+
+      /* 许愿签 */
+      let wish = "";
+      const sheet = $("sheet"), wIn = $("wishIn");
+      function openWish() { sheet.hidden = false; wIn.value = wish; $("wishN").textContent = wish.length; setTimeout(() => wIn.focus(), 50); }
+      function closeWish() { sheet.hidden = true; $("wishBtn").focus(); }
+      function setWish(v) {
+        wish = v.trim().slice(0, 16);
+        $("cue").textContent = wish ? "心愿已记下，摇吧" : "点按钮或摇一摇手机";
+        $("wishBtn").textContent = wish ? "改心愿" : "许个愿";
+      }
+      $("wishBtn").addEventListener("click", openWish);
+      $("sheetX").addEventListener("click", closeWish);
+      sheet.addEventListener("click", (e) => { if (e.target === sheet) closeWish(); });
+      sheet.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWish(); });
+      wIn.addEventListener("input", () => { $("wishN").textContent = wIn.value.length; });
+      wIn.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) $("wishGo").click(); });
+      $("wishGo").addEventListener("click", () => { setWish(wIn.value); sheet.hidden = true; draw(); });
+      const got = new Set(), gotNo = new Set(); let doneShown = false;
+      function collect(g, no) {
+        got.add(g); gotNo.add(no);
+        $("gotN").textContent = "已收集 " + gotNo.size + " / 60 签";
+        document.querySelectorAll(".x-set span").forEach((s) => s.classList.toggle("x-got", got.has(s.dataset.g)));
+        if (got.size === 5 && !doneShown) { doneShown = true; $("done").hidden = false; confetti(); play("shimmer"); }
+      }
+      async function draw() {
+        if (busy) return; busy = true; initAudio(); play("click");
+        if (viewing) setView(false);
+        app.classList.add("x-busy");
+        const start = $("start"), slip = $("slip"), tube = $("tube");
+        $("go").disabled = true; $("again").disabled = true;
+        const dim = $("dim");
+        if (!slip.classList.contains("x-off")) { slip.classList.add("x-off"); dim.classList.remove("x-on"); start.classList.remove("x-off"); await wait(450); }
+        const c = pick(); count++; fill(c); lastCard = c; hist.unshift({ c, t: new Date() });
+        slip.classList.remove("x-g2", "x-g3"); slip.classList.toggle("x-low", !!c.huajie);
+        tube.classList.remove("x-shaking"); void tube.offsetWidth; tube.classList.add("x-shaking"); play("rattle");
+        await wait(1000); tube.classList.remove("x-shaking");
+        const stick = $("stick"), r = tube.getBoundingClientRect();
+        const dx = r.left + r.width * 0.53 - innerWidth / 2, dy = r.top + r.height * 0.2 - innerHeight / 2;
+        dim.classList.add("x-on");
+        stick.classList.remove("x-glow"); stick.style.display = "block";
+        if (!RM) {
+          stick.animate([
+            { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.25)`, opacity: 0 },
+            { opacity: 1, offset: 0.15 },
+            { transform: "translate(-50%,calc(-50% - 40px)) rotate(-4deg) scale(1.04)", offset: 0.7 },
+            { transform: "translate(-50%,-50%) scale(1)" }
+          ], { duration: 900, easing: "cubic-bezier(.2,.7,.3,1)" });
+        }
+        await wait(900); play("clack"); stick.classList.add("x-glow");
+        await wait(1100);
+        start.classList.add("x-off");
+        const parade = count % 3 === 0;
+        const showSlip = () => { slip.scrollTop = 0; slip.classList.remove("x-off"); play("swish"); };
+        if (!parade) showSlip();
+        if (!RM) await stick.animate([{ opacity: 1, transform: "translate(-50%,-50%) scale(1)" }, { opacity: 0, transform: "translate(-50%,-50%) scale(.3)" }], { duration: 380, easing: "ease-in" }).finished;
+        stick.style.display = "none"; stick.classList.remove("x-glow");
+        if (parade) { $("parade").hidden = false; play("bells"); await new Promise((r) => setTimeout(r, 1600)); $("parade").hidden = true; showSlip(); }
+        if (c.g === "上上签") slip.classList.add("x-g3"); else if (c.g === "上吉签") slip.classList.add("x-g2");
+        await wait(300); play(c.huajie ? "tok" : "chime");
+        if (c.g === "上上签") { play("fanfare"); confetti(); } else if (c.g === "上吉签") play("shimmer");
+        $("go").disabled = false; $("again").disabled = false; busy = false; app.classList.remove("x-busy");
+        setTimeout(() => collect(c.g, c.no), 500);
+      }
+
+      /* 签谱 */
+      const book = $("book"), hist = [];
+      let tab = "mine", origin = "start", viewing = false, lastCard = null;
+      const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+      const chipCls = (g) => (g.startsWith("上") ? "hi" : g === "中吉签" ? "mid" : "low");
+      const hhmm = (d) => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      function sheepSvg() {
+        const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), u = document.createElementNS(NS, "use");
+        u.setAttribute("href", "#sheep"); s.setAttribute("aria-hidden", "true"); s.appendChild(u); return s;
+      }
+      function renderBook() {
+        const seen = new Set(hist.map((h) => h.c.no));
+        $("bookStat").textContent = "已摇 " + hist.length + " 次 · 已收集 " + seen.size + " / 60";
+        $("tabMine").setAttribute("aria-selected", tab === "mine"); $("tabAll").setAttribute("aria-selected", tab === "all");
+        const body = $("bookBody"); body.innerHTML = ""; const box = mk("div");
+        if (tab === "mine" && !hist.length) {
+          const e = mk("div", "x-empty"); e.appendChild(sheepSvg()); e.appendChild(mk("p", null, "还没摇过签，去摇一支吧")); box.appendChild(e);
+        } else if (tab === "mine") {
+          const ul = mk("ul", "x-hist");
+          hist.forEach((h) => {
+            const li = mk("li"), b = mk("button", "x-hrow"), m = mk("span"), t = mk("b", null, h.c.num + " · " + h.c.ganzhi);
+            b.type = "button"; b.appendChild(mk("i", "x-ms"));
+            t.appendChild(mk("span", "x-ch x-ch--" + chipCls(h.c.g), h.c.g.replace(/签$/, "")));
+            m.appendChild(t); m.appendChild(mk("small", null, h.c.name)); b.appendChild(m); b.appendChild(mk("time", null, hhmm(h.t)));
+            b.addEventListener("click", () => view(h.c)); li.appendChild(b); ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        } else {
+          const grid = mk("div", "x-grid");
+          CARDS.forEach((c) => {
+            const has = seen.has(c.no), b = mk("button", "x-cell" + (has ? " x-got" : ""));
+            b.type = "button"; b.setAttribute("aria-label", c.num + " " + c.ganzhi + " " + c.g + (has ? " · 已摇到" : ""));
+            b.appendChild(mk("b", null, c.num.replace(/^第|签$/g, ""))); b.appendChild(mk("span", null, c.ganzhi)); b.appendChild(mk("small", null, c.g.replace(/签$/, "")));
+            b.addEventListener("click", () => view(c)); grid.appendChild(b);
+          });
+          box.appendChild(grid);
+        }
+        body.appendChild(box); body.scrollTop = 0;
+      }
+      function openBook() {
+        if (busy) return;
+        if (!viewing) origin = $("slip").classList.contains("x-off") ? "start" : "slip";
+        renderBook(); book.hidden = false; play("click"); setTimeout(() => $("bookX").focus(), 50);
+      }
+      function setView(on) { viewing = on; $("slip").classList.toggle("x-view", on); $("again").hidden = on; $("backBook").hidden = !on; }
+      function grade(c) {
+        const slip = $("slip"); slip.classList.remove("x-g2", "x-g3"); slip.classList.toggle("x-low", !!c.huajie);
+        if (c.g === "上上签") slip.classList.add("x-g3"); else if (c.g === "上吉签") slip.classList.add("x-g2");
+      }
+      function view(c) {
+        book.hidden = true; setView(true); fill(c); grade(c);
+        $("start").classList.add("x-off"); const slip = $("slip"); slip.scrollTop = 0; slip.classList.remove("x-off");
+        play("swish"); setTimeout(() => $("backBook").focus({ preventScroll: true }), 50);
+      }
+      function closeBook() {
+        book.hidden = true;
+        if (viewing) {
+          setView(false);
+          if (origin === "slip" && lastCard) { fill(lastCard); grade(lastCard); }
+          else { $("slip").classList.add("x-off"); $("start").classList.remove("x-off"); }
+        }
+        $("pu").focus();
+      }
+      $("pu").addEventListener("click", openBook);
+      $("backBook").addEventListener("click", openBook);
+      $("bookX").addEventListener("click", closeBook);
+      book.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBook(); });
+      $("tabMine").addEventListener("click", () => { tab = "mine"; renderBook(); });
+      $("tabAll").addEventListener("click", () => { tab = "all"; renderBook(); });
+
+      /* tap a sheep: 咩~ and a squash-hop */
+      function hop(el, delay) {
+        if (RM) return;
+        el.animate([{ transform: "none" }, { transform: "scale(1.15,.8)", offset: 0.2 }, { transform: "translateY(-14px) scale(.95,1.08)", offset: 0.55 }, { transform: "scale(1.08,.9)", offset: 0.85 }, { transform: "none" }], { duration: 450, delay: delay || 0, easing: "ease-out" });
+      }
+      function baa(host, els) {
+        initAudio(); play("bleat"); els.forEach((el, i) => hop(el, i * 70));
+        const old = host.querySelector(".x-baa"); if (old) old.remove();
+        const b = document.createElement("span"); b.className = "x-baa"; b.textContent = "咩~"; host.appendChild(b); setTimeout(() => b.remove(), 1200);
+      }
+      document.querySelectorAll(".x-bleat").forEach((el) => el.addEventListener("click", () => baa(el, [el])));
+      document.querySelectorAll(".x-tapall").forEach((b) => b.addEventListener("click", () => baa(b, [...b.querySelectorAll(".x-tap")])));
+
+      /* shake the phone to draw */
+      let lastShake = 0;
+      function onMotion(e) {
+        const a = e.acceleration, b = e.accelerationIncludingGravity; let hit = false;
+        if (a && a.x != null) hit = Math.hypot(a.x, a.y, a.z) > 18;
+        else if (b && b.x != null) hit = Math.hypot(b.x, b.y, b.z) > 27.8;
+        const now = Date.now();
+        if (hit && !busy && sheet.hidden && book.hidden && now - lastShake > 1500) { lastShake = now; draw(); }
+      }
+      if (window.DeviceMotionEvent) {
+        if (typeof DeviceMotionEvent.requestPermission === "function") {
+          document.addEventListener("click", () => { DeviceMotionEvent.requestPermission().then((s) => { if (s === "granted") addEventListener("devicemotion", onMotion); }).catch(() => {}); }, { once: true });
+        } else addEventListener("devicemotion", onMotion);
+      }
+      $("go").addEventListener("click", draw);
+      $("tube").addEventListener("click", draw);
+      $("again").addEventListener("click", draw);
+    </script>
+  </body>
+</html>
